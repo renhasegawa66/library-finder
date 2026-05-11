@@ -1,0 +1,14 @@
+{
+  "name": "library-finder",
+  "version": "1.0.0",
+  "description": "近くの図書館を探すWebアプリ (Calil API)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>近くの図書館を探す | Library Finder</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📚 近くの図書館を探す</h1>
+    <p class="subtitle">Powered by <a href="https://calil.jp/" target="_blank" rel="noopener">Calil API</a></p>
+  </header>
+
+  <main class="app-main">
+    <section class="controls">
+      <div class="control-row">
+        <button id="useCurrentLocation" class="btn btn-primary">📍 現在地から探す</button>
+        <div class="separator">または</div>
+        <form id="addressForm" class="address-form">
+          <input id="addressInput" type="text" placeholder="住所・地名（例: 東京都新宿区西新宿2-8-1）" autocomplete="off" />
+          <button type="submit" class="btn">🔍 検索</button>
+        </form>
+      </div>
+      <div class="control-row secondary">
+        <label>取得件数:
+          <select id="limitSelect">
+            <option value="5">5件</option>
+            <option value="10" selected>10件</option>
+            <option value="20">20件</option>
+            <option value="30">30件</option>
+          </select>
+        </label>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="content">
+      <div id="map" class="map"></div>
+      <aside id="results" class="results">
+        <div class="empty-state">
+          <p>「📍 現在地から探す」を押すか、住所を入力してください。</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>図書館データ: <a href="https://calil.jp/" target="_blank" rel="noopener">カーリル</a> / 地図: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
